@@ -29,4 +29,4 @@ Um seguro-viagem sendo vendido.
 Uma lista com pacotes e seguros sendo cancelada de uma vez, mostrando o reembolso de quem aceita cancelamento.
 Um guia associado a mais de um pacote.
 Uma tentativa de fazer algo que as regras proíbem (por exemplo, reserva sem passageiro ou valor negativo) sendo barrada pelo próprio sistema.
-````
+`````
