@@ -23,11 +23,98 @@ Uma tentativa de fazer algo que as regras proíbem (por exemplo, reserva sem pas
 */
 
 using System;
+using System.Collections.Generic;
+using AgenciaViagens.Models;
+using AgenciaViagens.Interfaces;
 
 public class Program
 {
     public static void Main()
     {
-        
+
+        var pacoteAereo = new Aereo("Teresina", new DateTime(2027, 1, 15), 2000m, 250m);
+
+        var pacoteRodoviario = new Rodoviario("Curitiba", new DateTime(2027, 2, 10), 800m);
+
+        var pacotePromocional = new RodoviarioPromocional("Carapicuiba", new DateTime(2027, 3, 5), 500m);
+
+        var pacoteCruzeiro = new Cruzeiro("Tipora", new DateTime(2027, 4, 10), 1000m, 5, 200m);
+
+        var passageiros = new List<Passageiro>
+        {
+            new Passageiro("Ryan", "12345678900"),
+            new Passageiro("Leticia", "98765432100")
+        };
+
+
+        var reserva = new Reserva(pacoteAereo, passageiros);
+
+        Console.WriteLine("\n----- RESERVA -----");
+
+        Console.WriteLine($"Destino: {reserva.Pacote.Destino}");
+        Console.WriteLine($"Passageiros: {reserva.Passageiros.Count}");
+        Console.WriteLine($"Valor total: R$ {reserva.ValorTotal:F2}");
+
+        reserva.Confirmar(2250m);
+
+        Console.WriteLine($"Valor pago: R$ {reserva.ValorPago:F2}");
+        Console.WriteLine($"Confirmada: {reserva.Confirmada}");
+
+        var seguro = new SeguroViagem(150m);
+
+        Console.WriteLine("\n----- SEGURO-VIAGEM -----");
+        Console.WriteLine($"Valor: R$ {seguro.Valor:F2}");
+
+        var guia = new Guia("Lukas");
+
+        guia.AssociarPacote(pacoteAereo);
+        guia.AssociarPacote(pacoteRodoviario);
+        guia.AssociarPacote(pacoteCruzeiro);
+
+        Console.WriteLine("\n----- GUIA TURÍSTICO -----");
+
+        Console.WriteLine($"Nome: {guia.Nome}");
+        Console.WriteLine($"Pacotes associados: {guia.Pacotes.Count}");
+
+        Console.WriteLine("\n----- PREÇOS DOS PACOTES -----");
+
+        Console.WriteLine($"Aéreo: R$ {pacoteAereo.CalcularValor():F2}");
+
+        Console.WriteLine($"Rodoviário: R$ {pacoteRodoviario.CalcularValor():F2}");
+
+        Console.WriteLine($"Cruzeiro: R$ {pacoteCruzeiro.CalcularValor():F2}");
+
+        List<ICancela> cancelaveis = new()
+        {
+            pacoteAereo,
+            pacoteRodoviario,
+            pacoteCruzeiro,
+            seguro
+        };
+
+        Console.WriteLine("\n----- CANCELAMENTOS -----");
+
+        foreach (ICancela item in cancelaveis)
+        {
+            decimal reembolso = item.Cancelar();
+
+            Console.WriteLine($"Reembolso: R$ {reembolso:F2}");
+        }
+
+        Console.WriteLine("\n----- PACOTE PROMOCIONAL -----");
+
+        decimal reembolsoPromocional = pacotePromocional.Cancelar();
+
+        Console.WriteLine($"Reembolso: R$ {reembolsoPromocional:F2}");
+
+        Console.WriteLine("\n----- TESTE DE VALIDAÇÃO -----");
+
+        var reservaInvalida = new Reserva(pacoteRodoviario, new List<Passageiro>());
+
+        Console.WriteLine("\n----- TESTE DE VALOR INVALIDO -----");
+
+        var pacoteInvalido = new Rodoviario("Porto Velho", DateTime.Now, -100m);
+
+        Console.WriteLine($"Valor do pacote inválido: R$ {pacoteInvalido.CalcularValor():F2}");
     }
 }
