@@ -30,3 +30,17 @@ Uma lista com pacotes e seguros sendo cancelada de uma vez, mostrando o reembols
 Um guia associado a mais de um pacote.
 Uma tentativa de fazer algo que as regras proíbem (por exemplo, reserva sem passageiro ou valor negativo) sendo barrada pelo próprio sistema.
 `````
+
+# Decisões tomadas e justificativas
+
+### Quanto ao uso de interface
+
+Escolhi utilizar uma interface para garantir que as regras de negócio fossem aplicadas corretamente, visto que no cenário escolhido ua das regras era que pedidos podem ser cancelados, porém, nem todos. E, ao meu ver, uma interface era a melhor maneira de lidar com isto.
+
+### Quanto à separação em diferentes arquivos (e namespaces)
+
+Esta escolha foi, principalmente em função de leitura, pois percebi que, caso inserisse tudo em apenas um arquivo Program haveria muito trabalho para ler e compreender o código. Por conta disso, decidi separar os arquivos em duas pastas, uma para Models(onde há classes e modelos para entidades) e Interfaces(onde há uma interface)
+
+### Quanto a utilização de classes abstratas
+
+Classes abstratas(como PacoteViagens) foram utilizadas visando dinamicidade para a criação de outras classes semelhantes, como por exemplo todos os diferentes tipos de pacotes de viagem que tinham apenas pequenas alterações de um para outro.
